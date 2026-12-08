@@ -9,10 +9,11 @@ import (
 )
 
 func main() {
+
 	router := chi.NewMux()
 
 	router.Get("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprint(w, "Hello World")
+		fmt.Fprint(w, "Hello RoterChi")
 	})
 
 	server := http.Server{

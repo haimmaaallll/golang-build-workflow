@@ -1,0 +1,22 @@
+name: CI go
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-go-app:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: action/checkout@v4.2.2
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Download Dependencies
+        run: go mod download
+      - name: Build
+        run: go build ./...
+      - name: Run Tests
+        run: go test ./...
